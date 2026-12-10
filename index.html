@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: caderno de estudo, calmo e direto, para a véspera da prova.
-   IDEA: um caderno de exercícios: cada situação tem roteiro, exemplos resolvidos e lista para fazer.
-   PICTURE: as folhas de exercício em si, com resolução em caneta vermelha que se abre.
-   COLOUR and TYPE: papel branco, tinta preta, azul de caneta para resolvidas, vermelho para gabarito; Archivo + Source Sans 3.
-   LAYOUT: coluna única de leitura, barra de situações no topo, resumo de fórmulas no fim. */
+   IDEA: as 8 questões que o professor repete, cada uma com a original resolvida e variantes só com números trocados.
+   PICTURE: folhas de exercício com resolução em caneta vermelha que se abre.
+   COLOUR and TYPE: papel branco, tinta preta, azul para resolvidas, vermelho para gabarito; Archivo + Source Sans 3.
+   LAYOUT: coluna única de leitura, barra dos 8 modelos no topo, resumo no fim. */
 :root{color-scheme:light dark;--bg:light-dark(#eef0f3,#15171b);--paper:light-dark(#fff,#1f2227);--ink:light-dark(#16181c,#e9eaec);--mute:light-dark(#5b616b,#a2a8b2);--line:light-dark(#d9dde3,#343941);--blue:light-dark(#1d4fd8,#8fb0ff);--bsoft:light-dark(#f2f6ff,#1c2333);--red:light-dark(#c8102e,#ff7d8e);--rsoft:light-dark(#fff4f5,#2a1c20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -46,6 +46,7 @@ details .sol{border-color:var(--red);background:var(--rsoft)}
 details .sol b{color:var(--red)}
 .ans{background:var(--rsoft);border-radius:4px;padding:8px 14px;margin:4px 0}
 .ans b{color:var(--red)}
+.tip{font-size:15px;color:var(--mute);margin:10px 0 0}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{font-weight:700}
@@ -55,213 +56,175 @@ th{font-weight:700}
 </head>
 <body>
 <header>
-  <h1>Prova SUB: 10 situações, 60 questões</h1>
-  <p>Toda a matéria do semestre (apostilas 1 a 4), separada nas situações que costumam cair. Cada situação tem: como reconhecer, o roteiro de passos, 3 questões resolvidas e 3 para você resolver, com gabarito e resolução escondidos.</p>
-  <p>Como usar: leia o roteiro, acompanhe as 3 resolvidas, depois faça as 3 no papel sem abrir nada. Só então confira.</p>
+  <h1>Prova SUB: as 8 questões que ele repete</h1>
+  <p>As 4 questões da Prova 1 e as 4 da Prova 2, no mesmo modelo, só com os números trocados. Em cada uma: o roteiro, a questão original resolvida (R1), mais 2 resolvidas com outros números e 3 para você fazer, com gabarito e resolução escondidos.</p>
+  <p>Massas atômicas usadas: H = 1; C = 12; O = 16; N = 14; Br = 80. R = 0,08206 atm·L/mol·K e T(K) = T(°C) + 273, como na prova.</p>
 </header>
 <nav><div class="scroll" id="nav"></div></nav>
 <main id="main"></main>
 <script>
 {
 const S=[
-{part:'Parte 1: unidades, variáveis de processo e balanços de massa'},
-{id:'s1',t:'1. Unidades e variáveis de processo',
-rec:'Pede conversão de unidades, densidade, vazão, fração mássica ou molar, concentração, ppm.',
-road:['Escreva cada dado com unidade. Monte fatores de conversão (unidade nova / unidade velha) e cancele as unidades.','Vazão: ṁ = ρ·V̇. Densidade relativa: ρ = ρR × 1000 kg/m³.','Composição: escolha base de 100 g (se dada em massa) ou 100 mol (se dada em mols) e monte a tabela massa, M, mols, fração.','Concentração: C (g/L) = C̃ (mol/L) × M. ppm de gás é fração molar: C = (ppm/10⁶)·P·M/(R·T).','Cp com °F: o °F do denominador é um ΔT (1 Δ°C = 1,8 Δ°F); o T da fórmula é temperatura (T°F = 1,8T°C + 32).'],
+{part:'Prova 1: balanços de massa'},
+{id:'p1q1',t:'P1 · Q1: mistura gasosa (M̄, densidade, fração mássica)',
+rec:'Dada a composição molar de uma mistura de gases (CH₄, C₂H₆, C₃H₈), pede massa molar média, densidade a P e T dados e composição mássica.',
+road:['Massas molares: CH₄ = 16; C₂H₆ = 30; C₃H₈ = 44 g/mol.','Massa molar média: M̄ = Σ yᵢ·Mᵢ. Guarde cada parcela yᵢ·Mᵢ, que você vai reutilizar.','Densidade de gás ideal: ρ = P·M̄/(R·T), com T em K. Sai em g/L (igual a kg/m³).','Fração mássica: xᵢ = yᵢ·Mᵢ / M̄ (cada parcela dividida pelo total).','Confira: as frações mássicas somam 1.'],
 R:[
-{q:'Uma solução aquosa 0,80 M de NaOH (M = 40) escoa a 2,0 m³/min. A densidade relativa da solução é 1,04. Calcule: a) a concentração de NaOH em kg/m³; b) a vazão mássica de NaOH em kg/s; c) as frações mássica e molar do NaOH.',
-s:['a) C = C̃·M = 0,80 mol/L × 40 g/mol = 32 g/L = <b>32 kg/m³</b>','b) ṁ(NaOH) = C·V̇ = 32 × 2,0 = 64 kg/min = <b>1,067 kg/s</b>','c) ρ = 1,04 × 1000 = 1040 kg/m³ → ṁ(solução) = 1040 × 2,0 = 2080 kg/min = 34,67 kg/s','x(NaOH) = 1,067 / 34,67 = <b>0,0308</b>','Mols: NaOH = 1067 g/s ÷ 40 = 26,67 mol/s; água = (34,67 − 1,067) kg/s = 33 600 g/s ÷ 18 = 1866,7 mol/s','y(NaOH) = 26,67 / (26,67 + 1866,7) = <b>0,0141</b>']},
-{q:'5 m³/s de ar com 200 ppm de SO₂ (M = 64) escoam num duto a 25 °C e 1 atm. Calcule: a) a concentração de SO₂ em µg/m³; b) a vazão mássica de SO₂ em kg/dia. (R = 0,08206 L·atm/mol·K)',
-s:['ppm em gás = fração molar: y = 200/10⁶ = 0,0002','a) C = y·P·M/(R·T) = 0,0002 × 1 × 64 / (0,08206 × 298) = 0,000523 g/L','0,000523 g/L × 1000 L/m³ × 10⁶ µg/g = <b>523 400 µg/m³</b>','b) ṁ = C·V̇ = 0,000523 kg/m³ × 5 m³/s = 0,002617 kg/s','× 86 400 s/dia = <b>226 kg/dia</b>']},
-{q:'O calor específico de um material é Cp = 0,30 + 1,5×10⁻⁴·T, com Cp em BTU/lb·°F e T em °F. Obtenha a expressão com Cp em J/g·°C e T em °C. (1 J = 9,5×10⁻⁴ BTU; 1 lb = 454 g)',
-s:['Troque o T: T(°F) = 1,8·T(°C) + 32 → Cp = 0,30 + 1,5×10⁻⁴(1,8T + 32) = 0,3048 + 2,7×10⁻⁴·T','Fator das unidades: (1 J / 9,5×10⁻⁴ BTU) × (1 lb / 454 g) × (1,8 Δ°F / 1 Δ°C) = 4,173','Multiplique cada termo: 0,3048 × 4,173 = 1,272 e 2,7×10⁻⁴ × 4,173 = 1,127×10⁻³','<b>Cp = 1,272 + 1,127×10⁻³·T</b> (J/g·°C, T em °C)']}],
+{q:'<b>(Questão original)</b> A composição molar de uma mistura gasosa é 75% CH₄, 20% C₂H₆ e 5% C₃H₈. Determine: a) a massa molar média; b) a densidade a 1 atm e 30 °C; c) a composição mássica.',
+s:['a) Parcelas: 0,75 × 16 = 12,0; 0,20 × 30 = 6,0; 0,05 × 44 = 2,2 → <b>M̄ = 20,2 g/mol</b>','b) T = 303 K → ρ = 1 × 20,2 / (0,08206 × 303) = <b>0,812 g/L</b>','c) x(CH₄) = 12,0/20,2 = <b>0,594</b>; x(C₂H₆) = 6,0/20,2 = <b>0,297</b>; x(C₃H₈) = 2,2/20,2 = <b>0,109</b>']},
+{q:'Mistura com 60% CH₄, 30% C₂H₆ e 10% C₃H₈ (molar), a 1 atm e 25 °C.',
+s:['Parcelas: 9,6 + 9,0 + 4,4 → <b>M̄ = 23,0 g/mol</b>','T = 298 K → ρ = 23,0/(0,08206 × 298) = <b>0,941 g/L</b>','x: CH₄ <b>0,417</b>; C₂H₆ <b>0,391</b>; C₃H₈ <b>0,191</b>']},
+{q:'Mistura com 80% CH₄, 15% C₂H₆ e 5% C₃H₈ (molar), a 2 atm e 50 °C.',
+s:['Parcelas: 12,8 + 4,5 + 2,2 → <b>M̄ = 19,5 g/mol</b>','T = 323 K → ρ = 2 × 19,5/(0,08206 × 323) = <b>1,471 g/L</b> (a pressão multiplica)','x: CH₄ <b>0,656</b>; C₂H₆ <b>0,231</b>; C₃H₈ <b>0,113</b>']}],
 P:[
-{q:'Converta 50 lb·ft/min² para kg·cm/s². (1 lb = 0,454 kg; 1 ft = 100/3,28 cm)',a:'<b>0,192 kg·cm/s²</b>',
-s:['50 × (1 min/60 s)² × (100 cm/3,28 ft) × (0,454 kg/1 lb)','= 50 × 100 × 0,454 / (3600 × 3,28) = <b>0,192 kg·cm/s²</b>']},
-{q:'Você coleta uma suspensão de CaCO₃ durante 2 minutos numa proveta. Proveta vazia: 80 g. Proveta + suspensão: 680 g. Proveta após evaporar toda a água: 260 g. Volume coletado: 520 mL. Calcule: a) as vazões mássica (kg/h) e volumétrica (m³/h); b) a densidade da suspensão; c) a fração mássica de CaCO₃.',a:'a) <b>18 kg/h</b> e <b>0,0156 m³/h</b>; b) <b>1153,8 kg/m³</b>; c) <b>0,30</b>',
-s:['a) ṁ = (680 − 80)/2 = 300 g/min = <b>18 kg/h</b>; V̇ = 520/2 = 260 mL/min = <b>0,0156 m³/h</b>','b) ρ = 600 g / 520 mL = 1,1538 g/mL = <b>1153,8 kg/m³</b>','c) sólido = 260 − 80 = 180 g → x = 180/600 = <b>0,30</b>']},
-{q:'Uma mistura gasosa tem composição mássica 20% CO₂, 10% O₂ e 70% N₂. Calcule a composição molar e a massa molar média.',a:'y(CO₂) = <b>0,139</b>; y(O₂) = <b>0,096</b>; y(N₂) = <b>0,765</b>; M̄ = <b>30,6 g/mol</b>',
-s:['Base: 100 g → CO₂ 20 g, O₂ 10 g, N₂ 70 g','Mols: 20/44 = 0,4545; 10/32 = 0,3125; 70/28 = 2,500; total = 3,267 mol','y(CO₂) = <b>0,139</b>; y(O₂) = <b>0,096</b>; y(N₂) = <b>0,765</b>','M̄ = 100 g / 3,267 mol = <b>30,6 g/mol</b>']}]},
+{q:'Mistura com 70% CH₄, 20% C₂H₆ e 10% C₃H₈ (molar), a 1 atm e 20 °C. Calcule M̄, ρ e a composição mássica.',a:'M̄ = <b>21,6 g/mol</b>; ρ = <b>0,898 g/L</b>; x: <b>0,519</b>, <b>0,278</b>, <b>0,204</b>',
+s:['Parcelas: 11,2 + 6,0 + 4,4 = <b>21,6</b>','ρ = 21,6/(0,08206 × 293) = <b>0,898 g/L</b>','x = 11,2/21,6; 6,0/21,6; 4,4/21,6 = <b>0,519; 0,278; 0,204</b>']},
+{q:'Mistura com 85% CH₄, 10% C₂H₆ e 5% C₃H₈ (molar), a 1,5 atm e 40 °C.',a:'M̄ = <b>18,8 g/mol</b>; ρ = <b>1,098 g/L</b>; x: <b>0,723</b>, <b>0,160</b>, <b>0,117</b>',
+s:['Parcelas: 13,6 + 3,0 + 2,2 = <b>18,8</b>','ρ = 1,5 × 18,8/(0,08206 × 313) = <b>1,098 g/L</b>','x = <b>0,723; 0,160; 0,117</b>']},
+{q:'Mistura com 65% CH₄, 25% C₂H₆ e 10% C₃H₈ (molar), a 3 atm e 100 °C.',a:'M̄ = <b>22,3 g/mol</b>; ρ = <b>2,186 g/L</b>; x: <b>0,466</b>, <b>0,336</b>, <b>0,197</b>',
+s:['Parcelas: 10,4 + 7,5 + 4,4 = <b>22,3</b>','ρ = 3 × 22,3/(0,08206 × 373) = <b>2,186 g/L</b>','x = <b>0,466; 0,336; 0,197</b>']}]},
 
-{id:'s2',t:'2. Balanço de massa sem reação, uma unidade',
-rec:'Uma caixa só (destilação, condensador, evaporador, secador, misturador), correntes com composição, sem reação.',
-road:['Desenhe o fluxograma e escreva valores e incógnitas em cada corrente.','Escolha a base de cálculo e passe tudo para a mesma base (massa ou mol). Vazão em L/h vira kg/h com ρ.','Escreva o balanço global (entra = sai) e um balanço por componente.','Comece pelo componente que só aparece em poucas correntes (sólido, ar seco, gás que não condensa).','Confira: as frações de cada corrente somam 1 e o global fecha.'],
+{id:'p1q2',t:'P1 · Q2: combustão completa do C₂H₆ com ar',
+rec:'C₂H₆ + 7/2 O₂ → 2 CO₂ + 3 H₂O, combustão completa com o ar estequiométrico. Pede a vazão de ar e a vazão e composição do gás de saída.',
+road:['O₂ necessário = 3,5 × ṅ(C₂H₆).','Ar = O₂ / 0,21. N₂ = 0,79 × ar (é inerte, sai inteiro).','Saída: CO₂ = 2 × ṅ; H₂O = 3 × ṅ; N₂ do ar. Combustão completa e sem excesso: não sobra C₂H₆ nem O₂.','ṅ₃ = CO₂ + H₂O + N₂ e frações = cada uma / ṅ₃.','Atalho para conferir: a composição não depende da vazão. Sempre dá y(CO₂) = 0,110, y(H₂O) = 0,165 e y(N₂) = 0,725.'],
 R:[
-{q:'Uma mistura com 40% (massa) de benzeno (B) e 60% de tolueno (T) alimenta uma coluna de destilação a 1500 L/h, com densidade relativa 0,872. O topo tem 96% molar de B. O fundo contém 6% do B alimentado. Calcule as vazões e composições do topo e do fundo. (M: B = 78, T = 92)',
-s:['ṁ₁ = 1000 × 0,872 × 1,5 m³/h = 1308 kg/h → B₁ = 523,2 kg/h; T₁ = 784,8 kg/h','B no fundo = 0,06 × 523,2 = 31,39 kg/h','Topo em massa (base 100 mol): B = 96 × 78 = 7488 g; T = 4 × 92 = 368 g → x(B₂) = 7488/7856 = 0,953','Balanço de B: 523,2 = 0,953·ṁ₂ + 31,39 → <b>ṁ₂ = 516,0 kg/h</b>','Global: ṁ₃ = 1308 − 516,0 = <b>792,0 kg/h</b>','Balanço de T: 784,8 = 0,047 × 516,0 + x(T₃) × 792,0 → <b>x(T₃) = 0,960</b>; x(B₃) = <b>0,040</b>']},
-{q:'Ar úmido com 12% molar de água entra num condensador, onde 85% (massa) do vapor condensa. A vazão de condensado é 180 L/h (ρ = 999,1 kg/m³). O ar seco tem 21% O₂ e 79% N₂ (molar). Calcule a vazão de ar úmido que sai e sua composição molar.',
-s:['Condensado: 999,1 × 0,180 = 179,8 kg/h','Água na entrada: 179,8 / 0,85 = 211,6 kg/h = 11,75 kmol/h','Ar úmido na entrada: 11,75 / 0,12 = 97,95 kmol/h → ar seco = 86,20 kmol/h (2486 kg/h, com M̄ = 28,84)','Entrada: ṁ₁ = 211,6 + 2486 = 2697 kg/h → saída de gás: ṁ₃ = 2697 − 179,8 = <b>2518 kg/h</b>','O₂ e N₂ saem inteiros: O₂ = 18,10 kmol/h; N₂ = 68,10 kmol/h. Água que sobra: 211,6 − 179,8 = 31,7 kg/h = 1,76 kmol/h','ṅ₃ = 87,96 kmol/h → y(H₂O) = <b>0,020</b>; y(O₂) = <b>0,206</b>; y(N₂) = <b>0,774</b>']},
-{q:'1000 kg/h de suco com 12% de sólidos são concentrados num evaporador até 42% de sólidos. Quanto de água é evaporado e quanto de suco concentrado sai?',
-s:['Sólidos não evaporam: entram 0,12 × 1000 = 120 kg/h e saem todos no concentrado','120 = 0,42·ṁ(conc) → <b>ṁ(conc) = 285,7 kg/h</b>','Global: água evaporada = 1000 − 285,7 = <b>714,3 kg/h</b>']}],
+{q:'<b>(Questão original)</b> Para 100 mol/h de C₂H₆, calcule: a) a vazão molar de ar necessária; b) a vazão molar e a composição do gás produzido.',
+s:['O₂ = 3,5 × 100 = 350 mol/h','a) <b>Ar = 350/0,21 = 1666,7 mol/h</b> → N₂ = 0,79 × 1666,7 = 1316,7 mol/h','Saída: CO₂ = 200; H₂O = 300; N₂ = 1316,7 → <b>ṅ₃ = 1816,7 mol/h</b>','b) y(CO₂) = <b>0,110</b>; y(H₂O) = <b>0,165</b>; y(N₂) = <b>0,725</b>']},
+{q:'Mesma questão para 250 mol/h de C₂H₆.',
+s:['O₂ = 875 → <b>ar = 4166,7 mol/h</b>; N₂ = 3291,7','CO₂ = 500; H₂O = 750 → <b>ṅ₃ = 4541,7 mol/h</b>','y: <b>0,110</b>; <b>0,165</b>; <b>0,725</b> (iguais à original)']},
+{q:'Mesma questão para 40 mol/h de C₂H₆.',
+s:['O₂ = 140 → <b>ar = 666,7 mol/h</b>; N₂ = 526,7','CO₂ = 80; H₂O = 120 → <b>ṅ₃ = 726,7 mol/h</b>','y: <b>0,110</b>; <b>0,165</b>; <b>0,725</b>']}],
 P:[
-{q:'2000 kg/h de uma mistura com 30% (massa) de benzeno e 70% de tolueno são destilados. A vazão de benzeno no topo é 560 kg/h e a de tolueno no fundo é 1330 kg/h. Calcule as vazões desconhecidas e a fração mássica de benzeno no topo.',a:'B no fundo = <b>40 kg/h</b>; T no topo = <b>70 kg/h</b>; topo = <b>630 kg/h</b>; fundo = <b>1370 kg/h</b>; x(B, topo) = <b>0,889</b>',
-s:['Entram B = 600 e T = 1400 kg/h','B: 600 = 560 + B(fundo) → <b>40 kg/h</b>; T: 1400 = T(topo) + 1330 → <b>70 kg/h</b>','Topo = 560 + 70 = <b>630 kg/h</b>; fundo = 40 + 1330 = <b>1370 kg/h</b>','x(B, topo) = 560/630 = <b>0,889</b>. Conferência: 630 + 1370 = 2000']},
-{q:'Num tanque, 400 kg/h de salmoura com 20% de NaCl são diluídos com água pura para formar uma solução com 8% de NaCl. Quanto de água é usado e quanto de produto sai?',a:'Produto = <b>1000 kg/h</b>; água = <b>600 kg/h</b>',
-s:['NaCl: 0,20 × 400 = 80 kg/h = 0,08·ṁ(produto) → <b>ṁ = 1000 kg/h</b>','Global: água = 1000 − 400 = <b>600 kg/h</b>']},
-{q:'500 kg/h de um sólido úmido com 35% de umidade entram num secador e saem com 8% de umidade. Calcule o produto seco e a água removida. Qual fração da água original foi removida?',a:'Produto = <b>353,3 kg/h</b>; água removida = <b>146,7 kg/h</b> (<b>83,8%</b> da água)',
-s:['Sólido seco: 0,65 × 500 = 325 kg/h = 0,92·ṁ(produto) → <b>353,3 kg/h</b>','Água removida = 500 − 353,3 = <b>146,7 kg/h</b>','Água que entrou: 175 kg/h → 146,7/175 = <b>83,8%</b>']}]},
+{q:'150 mol/h de C₂H₆ queimam completamente com ar. Calcule a vazão de ar e a vazão e composição do gás de saída.',a:'Ar = <b>2500 mol/h</b>; ṅ₃ = <b>2725 mol/h</b> (CO₂ 300; H₂O 450; N₂ 1975); y: <b>0,110 / 0,165 / 0,725</b>',
+s:['O₂ = 525 → ar = 525/0,21 = <b>2500</b>; N₂ = 1975','CO₂ 300 + H₂O 450 + N₂ 1975 = <b>2725 mol/h</b>']},
+{q:'80 mol/h de C₂H₆.',a:'Ar = <b>1333,3 mol/h</b>; ṅ₃ = <b>1453,3 mol/h</b> (CO₂ 160; H₂O 240; N₂ 1053,3); y: <b>0,110 / 0,165 / 0,725</b>',
+s:['O₂ = 280 → ar = <b>1333,3</b>; N₂ = 1053,3','160 + 240 + 1053,3 = <b>1453,3 mol/h</b>']},
+{q:'320 mol/h de C₂H₆.',a:'Ar = <b>5333,3 mol/h</b>; ṅ₃ = <b>5813,3 mol/h</b> (CO₂ 640; H₂O 960; N₂ 4213,3); y: <b>0,110 / 0,165 / 0,725</b>',
+s:['O₂ = 1120 → ar = <b>5333,3</b>; N₂ = 4213,3','640 + 960 + 4213,3 = <b>5813,3 mol/h</b>']}]},
 
-{id:'s3',t:'3. Múltiplas unidades e desvio (bypass)',
-rec:'Duas ou mais caixas, pontos de mistura ou divisão, correntes intermediárias desconhecidas.',
-road:['Desenhe e numere todas as correntes.','Comece pelo sistema global (contorno em volta de tudo): ele pula as correntes internas.','Depois isole uma unidade ou ponto de mistura que tenha poucas incógnitas.','Em cada subsistema: balanço global + balanço de um componente.','Bypass: faça o global, depois a unidade principal (os sólidos não saem com a água evaporada) e por fim confira no ponto de mistura.'],
+{id:'p1q3',t:'P1 · Q3: C₂H₄ + HBr → C₂H₅Br (achar a alimentação pela saída)',
+rec:'Dá a composição molar da corrente de produto (C₂H₅Br, HBr, C₂H₄). A alimentação tem só C₂H₄ e HBr. Pede as frações molares e mássicas da alimentação e a conversão do limitante.',
+road:['Base de cálculo: 100 mol de produto. As porcentagens viram mols.','Todo o C₂H₅Br foi formado na reação: ξ = mols de C₂H₅Br.','Alimentação: cada reagente = o que sobrou na saída + ξ (a proporção é 1:1).','Frações molares: cada reagente / total alimentado.','Massa: C₂H₄ = 28 e HBr = 81 g/mol. Multiplique os mols, some e divida.','Limitante: com proporção 1:1, é o que foi alimentado em menor quantidade. Conversão X = ξ / alimentado do limitante.'],
 R:[
-{q:'Alimentação ṁ₀ = 200 kg/h (x_A = 0,40) entra na unidade 1, que libera no topo ṁ₅ = 60 kg/h (x_A = 0,85). A saída ṁ₁ recebe ṁ₄ = 50 kg/h (x_A = 0,20) num ponto de mistura, formando ṁ₂, que entra na unidade 2. A unidade 2 libera ṁ₆ = 70 kg/h (x_A = 0,50) e o restante sai como ṁ₃. Calcule ṁ₁, ṁ₂, ṁ₃ e suas composições.',
-s:['Global: 200 + 50 = ṁ₃ + 60 + 70 → <b>ṁ₃ = 120 kg/h</b>','A global: 80 + 10 = 51 + 35 + x_A3·120 → <b>x_A3 = 0,033</b>','Unidade 1: ṁ₁ = 200 − 60 = <b>140 kg/h</b>; A: 80 = 51 + x_A1·140 → <b>x_A1 = 0,207</b>','Mistura: ṁ₂ = 140 + 50 = <b>190 kg/h</b>; A: 29 + 10 = x_A2·190 → <b>x_A2 = 0,205</b>','Conferência na unidade 2: A entra 39 = 35 + 4 sai']},
-{q:'1000 kg/h com 30% de A e 70% de B entram na coluna 1. O topo D₁ = 200 kg/h tem 90% de A. O fundo W₁ alimenta a coluna 2, cujo topo D₂ = 150 kg/h tem 40% de A. Calcule W₁, W₂ e suas composições.',
-s:['Coluna 1: W₁ = 1000 − 200 = <b>800 kg/h</b>; A: 300 = 180 + x·800 → <b>x_A(W₁) = 0,15</b>','Coluna 2: W₂ = 800 − 150 = <b>650 kg/h</b>; A: 120 = 60 + x·650 → <b>x_A(W₂) = 0,092</b>','Conferência global de A: 300 = 180 + 60 + 60']},
-{q:'100 kg/h de suco fresco (12% de sólidos) são divididos: uma parte desvia do evaporador, o resto é concentrado até 58% de sólidos. As duas partes se misturam e formam o produto com 42% de sólidos. Calcule a fração desviada.',
-s:['Global (sólidos): 12 = 0,42·P → P = 28,57 kg/h; água evaporada V = 100 − 28,57 = 71,43 kg/h','Evaporador, entrada E: sólidos 0,12E saem no concentrado C = 0,12E/0,58; água: E − C = 71,43','E·(1 − 0,12/0,58) = 71,43 → <b>E = 90,06 kg/h</b>; C = 18,63 kg/h','Desvio: B = 100 − 90,06 = <b>9,94 kg/h (9,9%)</b>','Conferência na mistura: 0,12 × 9,94 + 0,58 × 18,63 = 12,0 kg/h de sólidos']}],
+{q:'<b>(Questão original)</b> A corrente de produto tem 50% C₂H₅Br, 33% HBr e 17% C₂H₄ (molar). Calcule: a) as frações molares da alimentação; b) as frações mássicas; c) a conversão do reagente limitante.',
+s:['Base de 100 mol de produto: C₂H₅Br 50; HBr 33; C₂H₄ 17 → ξ = 50','Alimentação: C₂H₄ = 17 + 50 = 67; HBr = 33 + 50 = 83; total = 150 mol','a) y(C₂H₄) = 67/150 = <b>0,447</b>; y(HBr) = 83/150 = <b>0,553</b>','b) C₂H₄: 67 × 28 = 1876 g; HBr: 83 × 81 = 6723 g; total 8599 g → x(C₂H₄) = <b>0,218</b>; x(HBr) = <b>0,782</b>','c) Limitante: <b>C₂H₄</b> (67 &lt; 83) → X = 50/67 = <b>74,6%</b>']},
+{q:'Produto com 40% C₂H₅Br, 35% HBr e 25% C₂H₄ (molar).',
+s:['ξ = 40 → C₂H₄ = 65; HBr = 75; total 140','y(C₂H₄) = <b>0,464</b>; y(HBr) = <b>0,536</b>','Massas: 1820 g e 6075 g (total 7895) → x(C₂H₄) = <b>0,231</b>; x(HBr) = <b>0,770</b>','Limitante <b>C₂H₄</b> → X = 40/65 = <b>61,5%</b>']},
+{q:'Produto com 60% C₂H₅Br, 15% HBr e 25% C₂H₄ (molar). Atenção: aqui o limitante muda.',
+s:['ξ = 60 → C₂H₄ = 85; HBr = 75; total 160','y(C₂H₄) = <b>0,531</b>; y(HBr) = <b>0,469</b>','Massas: 2380 g e 6075 g (total 8455) → x(C₂H₄) = <b>0,282</b>; x(HBr) = <b>0,719</b>','Limitante <b>HBr</b> (75 &lt; 85) → X = 60/75 = <b>80,0%</b>']}],
 P:[
-{q:'Mesmo diagrama da resolvida 1, com ṁ₀ = 150 kg/h (x_A = 0,60), ṁ₅ = 50 kg/h (x_A = 0,90), ṁ₄ = 40 kg/h (x_A = 0,10) e ṁ₆ = 60 kg/h (x_A = 0,70). Calcule ṁ₁, ṁ₂, ṁ₃ e suas composições.',a:'ṁ₃ = <b>80 kg/h</b>, x_A3 = <b>0,0875</b>; ṁ₁ = <b>100 kg/h</b>, x_A1 = <b>0,45</b>; ṁ₂ = <b>140 kg/h</b>, x_A2 = <b>0,35</b>',
-s:['Global: ṁ₃ = 150 + 40 − 50 − 60 = <b>80 kg/h</b>; A: 90 + 4 = 45 + 42 + 80x → <b>x_A3 = 0,0875</b>','Unidade 1: ṁ₁ = <b>100 kg/h</b>; 90 = 45 + 100x → <b>x_A1 = 0,45</b>','Mistura: ṁ₂ = <b>140 kg/h</b>; 45 + 4 = 140x → <b>x_A2 = 0,35</b>']},
-{q:'500 kg/h com 40% de A entram na coluna 1. Topo D₁ = 150 kg/h com 95% de A. O fundo vai para a coluna 2, com topo D₂ = 100 kg/h e 50% de A. Calcule W₁, W₂ e suas composições.',a:'W₁ = <b>350 kg/h</b>, x_A = <b>0,164</b>; W₂ = <b>250 kg/h</b>, x_A = <b>0,030</b>',
-s:['W₁ = 500 − 150 = <b>350</b>; A: 200 − 142,5 = 57,5 → x = 57,5/350 = <b>0,164</b>','W₂ = 350 − 100 = <b>250</b>; A: 57,5 − 50 = 7,5 → x = 7,5/250 = <b>0,030</b>']},
-{q:'1000 kg/h de suco com 10% de sólidos: parte desvia do evaporador, o resto é concentrado a 60% de sólidos, e a mistura final tem 45% de sólidos. Calcule a vazão desviada, a água evaporada e o produto.',a:'Produto = <b>222,2 kg/h</b>; água = <b>777,8 kg/h</b>; desvio = <b>66,7 kg/h</b>',
-s:['Global: 100 = 0,45·P → <b>P = 222,2 kg/h</b>; <b>V = 777,8 kg/h</b>','Evaporador: E(1 − 0,10/0,60) = 777,8 → E = 933,3 kg/h; C = 155,6 kg/h','Desvio = 1000 − 933,3 = <b>66,7 kg/h</b>']}]},
+{q:'Produto com 45% C₂H₅Br, 30% HBr e 25% C₂H₄ (molar). Calcule as frações molares e mássicas da alimentação e a conversão do limitante.',a:'y: C₂H₄ <b>0,483</b>, HBr <b>0,517</b>; x: C₂H₄ <b>0,244</b>, HBr <b>0,756</b>; limitante <b>C₂H₄</b>, X = <b>64,3%</b>',
+s:['ξ = 45 → C₂H₄ = 70; HBr = 75; total 145','Massas: 1960 + 6075 = 8035 g','X = 45/70 = <b>64,3%</b>']},
+{q:'Produto com 55% C₂H₅Br, 20% HBr e 25% C₂H₄ (molar).',a:'y: C₂H₄ <b>0,516</b>, HBr <b>0,484</b>; x: C₂H₄ <b>0,269</b>, HBr <b>0,731</b>; limitante <b>HBr</b>, X = <b>73,3%</b>',
+s:['ξ = 55 → C₂H₄ = 80; HBr = 75; total 155','Massas: 2240 + 6075 = 8315 g','HBr limita (75 &lt; 80) → X = 55/75 = <b>73,3%</b>']},
+{q:'Produto com 35% C₂H₅Br, 45% HBr e 20% C₂H₄ (molar).',a:'y: C₂H₄ <b>0,407</b>, HBr <b>0,593</b>; x: C₂H₄ <b>0,192</b>, HBr <b>0,808</b>; limitante <b>C₂H₄</b>, X = <b>63,6%</b>',
+s:['ξ = 35 → C₂H₄ = 55; HBr = 80; total 135','Massas: 1540 + 6480 = 8020 g','X = 35/55 = <b>63,6%</b>']}]},
 
-{id:'s4',t:'4. Balanço com reação química',
-rec:'Equação química, conversão (%), excesso de reagente ou de ar, pergunta a composição de saída.',
-road:['Confira se a equação está balanceada.','Ache o reagente limitante: compare a razão alimentada com a estequiométrica.','Excesso (%) = (alimentado − estequiométrico)/estequiométrico × 100. Ar: N₂ = O₂ × 79/21, e o N₂ passa direto.','Grau de avanço ξ = mols do limitante que reagiram = X × alimentado. Cada espécie: ṅ_sai = ṅ_entra + ν·ξ (ν negativo para reagente).','Some as saídas e calcule as frações. O total de mols NÃO se conserva numa reação; os átomos sim.'],
+{id:'p1q4',t:'P1 · Q4: acrilonitrila (limitante, conversão, vazões de saída)',
+rec:'C₃H₆ + NH₃ + 3/2 O₂ → C₃H₃N + 3 H₂O. A alimentação tem % de propileno, amônia e ar; dá a conversão do limitante e uma base de 1000 mol/h. Pede o limitante, a acrilonitrila e a água na saída e a vazão total de saída.',
+road:['Alimentação em mols: C₃H₆ = %×1000; NH₃ = %×1000; ar = %×1000 → O₂ = 0,21 × ar; N₂ = 0,79 × ar.','Limitante: divida cada reagente pelo seu coeficiente (C₃H₆ ÷ 1; NH₃ ÷ 1; O₂ ÷ 1,5). O menor resultado é o limitante.','ξ = X × (mols do limitante ÷ seu coeficiente). Se o limitante for o O₂: ξ = X × O₂/1,5.','Saída: C₃H₃N = ξ; H₂O = 3ξ; C₃H₆ e NH₃ = alimentado − ξ; O₂ = alimentado − 1,5ξ; N₂ igual.','Vazão total: some tudo, ou use o atalho ṅ_sai = 1000 + 0,5ξ (o total de mols cresce 0,5 a cada ξ).'],
 R:[
-{q:'Um reator recebe 100 mol/min de CH₄ e 300 mol/min de O₂. CH₄ + 2 O₂ → CO₂ + 2 H₂O. A conversão do metano é 70%. Calcule a vazão e a composição de saída, o excesso de O₂ e a conversão do O₂.',
-s:['Estequiométrico: 200 mol O₂ para 100 CH₄. Alimentado 300 → CH₄ é o limitante; excesso de O₂ = (300 − 200)/200 = <b>50%</b>','ξ = 0,70 × 100 = 70 mol/min','CH₄ = 30; O₂ = 300 − 140 = 160; CO₂ = 70; H₂O = 140 → <b>ṅ = 400 mol/min</b>','y: CH₄ <b>0,075</b>; O₂ <b>0,400</b>; CO₂ <b>0,175</b>; H₂O <b>0,350</b>','X(O₂) = 140/300 = <b>46,7%</b>']},
-{q:'100 mol/h de propano queimam completamente com 20% de ar em excesso. C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Calcule a vazão e a composição dos gases de combustão.',
-s:['O₂ estequiométrico = 500 mol/h; com 20% de excesso: 600 mol/h','N₂ = 600 × 79/21 = 2257 mol/h (sai inteiro)','Saída: CO₂ = 300; H₂O = 400; O₂ = 600 − 500 = 100; N₂ = 2257 → <b>ṅ = 3057 mol/h</b>','y: CO₂ <b>0,098</b>; H₂O <b>0,131</b>; O₂ <b>0,033</b>; N₂ <b>0,738</b>']},
-{q:'100 mol/h com 25% N₂ e 75% H₂ (molar) entram num reator: N₂ + 3 H₂ → 2 NH₃. A saída tem 20% molar de NH₃. Calcule a vazão de saída e a conversão do N₂.',
-s:['Em função de ξ: N₂ = 25 − ξ; H₂ = 75 − 3ξ; NH₃ = 2ξ; total = 100 − 2ξ','2ξ = 0,20(100 − 2ξ) → 2,4ξ = 20 → <b>ξ = 8,33 mol/h</b>','Saída: N₂ 16,67; H₂ 50,0; NH₃ 16,67 → <b>ṅ = 83,3 mol/h</b>','X(N₂) = 8,33/25 = <b>33,3%</b>. Conferência de átomos de N: 50 entram = 2 × 16,67 + 16,67 saem']}],
+{q:'<b>(Questão original)</b> Alimentação: 10% propileno, 12% amônia e 78% ar. Conversão de 40% do limitante; base de 1000 mol/h. Determine: a) o limitante; b) a vazão de acrilonitrila e de água na saída; c) a vazão total de saída.',
+s:['C₃H₆ = 100; NH₃ = 120; ar = 780 → O₂ = 163,8; N₂ = 616,2','Razões: C₃H₆ 100/1 = 100; NH₃ 120/1 = 120; O₂ 163,8/1,5 = 109,2 → a) <b>limitante: C₃H₆</b>','ξ = 0,40 × 100 = 40 → b) <b>C₃H₃N = 40 mol/h</b>; <b>H₂O = 120 mol/h</b>','Saída: C₃H₆ 60; NH₃ 80; O₂ 163,8 − 60 = 103,8; N₂ 616,2; C₃H₃N 40; H₂O 120','c) <b>ṅ = 1020 mol/h</b> (atalho: 1000 + 0,5 × 40)']},
+{q:'Alimentação: 12% propileno, 10% amônia e 78% ar; conversão de 50%; base de 1000 mol/h.',
+s:['C₃H₆ 120; NH₃ 100; O₂ 163,8 (razão 109,2); N₂ 616,2 → <b>limitante: NH₃</b>','ξ = 0,50 × 100 = 50 → <b>C₃H₃N = 50</b>; <b>H₂O = 150 mol/h</b>','Saída: C₃H₆ 70; NH₃ 50; O₂ 88,8; N₂ 616,2; C₃H₃N 50; H₂O 150 → <b>ṅ = 1025 mol/h</b>']},
+{q:'Alimentação: 15% propileno, 15% amônia e 70% ar; conversão de 60%; base de 1000 mol/h. Atenção: aqui o limitante é o O₂.',
+s:['C₃H₆ 150; NH₃ 150; ar 700 → O₂ = 147 (razão 147/1,5 = 98); N₂ = 553 → <b>limitante: O₂</b>','ξ = 0,60 × 98 = 58,8 → <b>C₃H₃N = 58,8</b>; <b>H₂O = 176,4 mol/h</b>','Saída: C₃H₆ 91,2; NH₃ 91,2; O₂ 147 − 88,2 = 58,8; N₂ 553 → <b>ṅ = 1029,4 mol/h</b>']}],
 P:[
-{q:'Reator com 50 mol/min de CH₄ e 150 mol/min de O₂, conversão do metano de 80%. CH₄ + 2 O₂ → CO₂ + 2 H₂O. Calcule a composição de saída, o excesso de O₂ e a conversão do O₂.',a:'ṅ = <b>200 mol/min</b>; y: CH₄ <b>0,05</b>, O₂ <b>0,35</b>, CO₂ <b>0,20</b>, H₂O <b>0,40</b>; excesso <b>50%</b>; X(O₂) = <b>53,3%</b>',
-s:['ξ = 40 → CH₄ 10; O₂ 150 − 80 = 70; CO₂ 40; H₂O 80; total <b>200</b>','Excesso: (150 − 100)/100 = <b>50%</b>; X(O₂) = 80/150 = <b>53,3%</b>']},
-{q:'100 mol/h de etano queimam completamente com 50% de ar em excesso. C₂H₆ + 3,5 O₂ → 2 CO₂ + 3 H₂O. Calcule a composição dos gases de combustão.',a:'ṅ = <b>2650 mol/h</b>; y: CO₂ <b>0,075</b>, H₂O <b>0,113</b>, O₂ <b>0,066</b>, N₂ <b>0,745</b>',
-s:['O₂ alimentado = 1,5 × 350 = 525; N₂ = 525 × 79/21 = 1975','Saída: CO₂ 200; H₂O 300; O₂ 175; N₂ 1975 → <b>2650 mol/h</b>']},
-{q:'100 mol/h com 10% SO₂, 12% O₂ e 78% N₂ entram num reator: SO₂ + ½ O₂ → SO₃. A saída tem 2% molar de SO₂. Calcule ξ, a vazão de saída e a conversão do SO₂.',a:'ξ = <b>8,08 mol/h</b>; ṅ = <b>95,96 mol/h</b>; X(SO₂) = <b>80,8%</b>',
-s:['Total de saída = 100 − 0,5ξ; SO₂ = 10 − ξ','10 − ξ = 0,02(100 − 0,5ξ) → 8 = 0,99ξ → <b>ξ = 8,08</b>','ṅ = 100 − 4,04 = <b>95,96 mol/h</b>; X = 8,08/10 = <b>80,8%</b>']}]},
+{q:'Alimentação: 9% propileno, 11% amônia e 80% ar; conversão de 30%; base de 1000 mol/h. Ache o limitante, a acrilonitrila, a água e a vazão total de saída.',a:'Limitante <b>C₃H₆</b>; C₃H₃N = <b>27</b>; H₂O = <b>81</b>; ṅ = <b>1013,5 mol/h</b>',
+s:['C₃H₆ 90; NH₃ 110; O₂ 168 (razão 112); N₂ 632 → C₃H₆ limita','ξ = 0,30 × 90 = 27','Saída: C₃H₆ 63; NH₃ 83; O₂ 127,5; N₂ 632; C₃H₃N 27; H₂O 81 → <b>1013,5</b>']},
+{q:'Alimentação: 11% propileno, 9% amônia e 80% ar; conversão de 50%; base de 1000 mol/h.',a:'Limitante <b>NH₃</b>; C₃H₃N = <b>45</b>; H₂O = <b>135</b>; ṅ = <b>1022,5 mol/h</b>',
+s:['C₃H₆ 110; NH₃ 90; O₂ 168 (razão 112) → NH₃ limita','ξ = 45 → saída: C₃H₆ 65; NH₃ 45; O₂ 100,5; N₂ 632; C₃H₃N 45; H₂O 135 → <b>1022,5</b>']},
+{q:'Alimentação: 16% propileno, 16% amônia e 68% ar; conversão de 40%; base de 1000 mol/h.',a:'Limitante <b>O₂</b>; C₃H₃N = <b>38,08</b>; H₂O = <b>114,24</b>; ṅ = <b>1019,0 mol/h</b>',
+s:['O₂ = 0,21 × 680 = 142,8 → razão 95,2 (menor que 160) → O₂ limita','ξ = 0,40 × 95,2 = 38,08','Saída: C₃H₆ 121,92; NH₃ 121,92; O₂ 85,68; N₂ 537,2; C₃H₃N 38,08; H₂O 114,24 → <b>1019,0</b>']}]},
 
-{id:'s5',t:'5. Reciclo e purga',
-rec:'Corrente que volta ao reator, condensador que separa produto, purga para tirar inerte.',
-road:['Base: 100 mol/h na entrada do reator (ou o que o enunciado der).','Reator: conversão → ξ → saída de cada espécie.','Separador: o que condensa sai como produto; o resto (gás) vai para o reciclo.','Reciclo, purga e gás do separador têm a MESMA composição.','Ponto de mistura: global + balanço do inerte. O inerte só sai pela purga: inerte que entra = inerte na purga.','Escalonamento: fator = produção desejada / produção da base. Multiplique todas as vazões; as composições não mudam.'],
+{part:'Prova 2: balanços de energia'},
+{id:'p2q1',t:'P2 · Q1: tanque isolado com resistência elétrica',
+rec:'Tanque rígido e isolado, resistência de potência P ligada por t minutos, V litros de água a T₀. Pede a temperatura final e a variação de energia interna.',
+road:['Isolado e rígido: Q = 0 e não há trabalho de expansão, então ΔU = W elétrico = P·t (P em W, t em s → J).','Converta para kcal: J × 0,239 = cal → ÷ 1000 = kcal.','Massa: m = ρ·V = ρ (kg/m³) × V (L)/1000.','ΔT = ΔU/(m·Cp), com Cp = 1,0 kcal/kg·°C. T_f = T₀ + ΔT.','A resposta de ΔU vale em J e em kcal.'],
 R:[
-{q:'CO₂ + 3 H₂ → CH₃OH + H₂O. A alimentação do reator (100 mol/h) tem 25% CO₂, 72% H₂ e 3% de inerte (I). A alimentação virgem tem 0,5% de I. A conversão do H₂ no reator é 50%. O condensador retira todo o metanol e a água; o gás é reciclado com purga. Calcule as vazões.',
-s:['H₂ reage 0,5 × 72 = 36 → ξ = 12. Saída: CO₂ 13; H₂ 36; CH₃OH 12; H₂O 12; I 3 → ṅ₂ = 76','Condensado ṅ₃ = 24 mol/h; gás ṅ₄ = 52 mol/h: y(CO₂) 0,250; y(H₂) 0,692; y(I) 0,0577','Mistura: ṅ₀ + ṅ₅ = 100 e inerte: 0,005ṅ₀ + 0,0577ṅ₅ = 3','0,005(100 − ṅ₅) + 0,0577ṅ₅ = 3 → <b>ṅ₅ = 47,4 mol/h</b> (reciclo); <b>ṅ₀ = 52,6 mol/h</b>','Purga: ṅ₆ = 52 − 47,4 = <b>4,55 mol/h</b>','Virgem: y(H₂) = (72 − 0,692 × 47,4)/52,6 = <b>0,745</b>; y(CO₂) = <b>0,250</b>']},
-{q:'100 mol/h de A puro alimentam um processo A → B. A conversão por passe no reator é 25%. Um separador retira todo o B e recicla todo o A não reagido. Calcule o reciclo e a alimentação do reator.',
-s:['Sem purga: todo A acaba reagindo → conversão global 100%, B produzido = 100 mol/h','Alimentação do reator = 100 + R. A que sobra = 0,75(100 + R) = R','R = 75 + 0,75R → <b>R = 300 mol/h</b>; reator recebe <b>400 mol/h</b>']},
-{q:'Escalone o processo da resolvida 1 para produzir 500 kmol/h de metanol.',
-s:['Fator = 500 000 / 12 = 41 667','ṅ₀ = 52,6 × 41 667 = <b>2190 kmol/h</b>; ṅ₅ = <b>1977 kmol/h</b>; ṅ₆ = <b>190 kmol/h</b>','ṅ₁ = <b>4167 kmol/h</b>; ṅ₂ = <b>3167 kmol/h</b>; ṅ₃ = <b>1000 kmol/h</b>','As composições continuam as mesmas']}],
+{q:'<b>(Questão original)</b> Resistência de 5000 W, 200 L de água a 20 °C, ligada por 50 min. ρ = 995 kg/m³; Cp = 1,0 kcal/kg·°C; 1 J = 0,239 cal. Determine: a) a temperatura final; b) a variação de energia interna.',
+s:['W = 5000 × 3000 s = 15 000 000 J × 0,239 = 3 585 000 cal = 3585 kcal','m = 995 × 0,200 = 199 kg','a) ΔT = 3585/(199 × 1,0) = 18,0 °C → <b>T = 38,0 °C</b>','b) <b>ΔU = 15 MJ = 3585 kcal</b>']},
+{q:'4000 W, 120 L a 18 °C, 30 min, ρ = 998 kg/m³.',
+s:['W = 4000 × 1800 = 7,2×10⁶ J = 1720,8 kcal; m = 119,76 kg','ΔT = 14,37 → <b>T = 32,4 °C</b>; <b>ΔU = 7,2 MJ = 1720,8 kcal</b>']},
+{q:'3000 W, 150 L a 25 °C, 60 min, ρ = 997 kg/m³.',
+s:['W = 3000 × 3600 = 10,8×10⁶ J = 2581,2 kcal; m = 149,55 kg','ΔT = 17,26 → <b>T = 42,3 °C</b>; <b>ΔU = 10,8 MJ = 2581,2 kcal</b>']}],
 P:[
-{q:'200 mol/h de A puro, A → B, conversão por passe de 40%, reciclo total do A não reagido. Calcule o reciclo e a alimentação do reator.',a:'R = <b>300 mol/h</b>; reator = <b>500 mol/h</b>; B = <b>200 mol/h</b>',
-s:['R = 0,6(200 + R) → 0,4R = 120 → <b>R = 300</b>; reator <b>500</b>; B = <b>200</b>']},
-{q:'Mesmo processo do metanol: alimentação do reator com 100 mol/h, 26% CO₂, 70% H₂ e 4% I; alimentação virgem com 1% I; conversão do H₂ de 60%. Calcule reciclo, purga e alimentação virgem.',a:'ṅ₅ = <b>37,1</b>; ṅ₀ = <b>62,9</b>; ṅ₆ = <b>6,92 mol/h</b>; virgem: y(H₂) <b>0,738</b>, y(CO₂) <b>0,253</b>',
-s:['H₂ reage 42 → ξ = 14. Saída: CO₂ 12; H₂ 28; CH₃OH 14; H₂O 14; I 4','ṅ₃ = 28; ṅ₄ = 44 → y(I) = 0,0909; y(H₂) = 0,636; y(CO₂) = 0,273','0,01(100 − ṅ₅) + 0,0909ṅ₅ = 4 → <b>ṅ₅ = 37,1</b>; <b>ṅ₀ = 62,9</b>; <b>ṅ₆ = 6,92</b>','y(H₂)₀ = (70 − 0,636 × 37,1)/62,9 = <b>0,738</b>; y(CO₂)₀ = <b>0,253</b>']},
-{q:'Escalone o processo do exercício anterior para 300 kmol/h de metanol.',a:'Fator <b>21 429</b>; ṅ₀ = <b>1348</b>; ṅ₅ = <b>795</b>; ṅ₆ = <b>148 kmol/h</b>',
-s:['Fator = 300 000/14 = 21 429','ṅ₀ = <b>1348</b>; ṅ₁ = 2143; ṅ₂ = 1543; ṅ₃ = 600; ṅ₄ = 943; ṅ₅ = <b>795</b>; ṅ₆ = <b>148 kmol/h</b>']}]},
+{q:'6000 W, 250 L de água a 15 °C, ligada por 45 min, ρ = 995 kg/m³. Calcule a temperatura final e ΔU.',a:'T = <b>30,6 °C</b>; ΔU = <b>16,2 MJ = 3871,8 kcal</b>',
+s:['W = 6000 × 2700 = 16,2×10⁶ J = 3871,8 kcal; m = 248,75 kg','ΔT = 15,57 → <b>30,6 °C</b>']},
+{q:'2500 W, 100 L a 22 °C, 40 min, ρ = 998 kg/m³.',a:'T = <b>36,4 °C</b>; ΔU = <b>6,0 MJ = 1434 kcal</b>',
+s:['W = 2500 × 2400 = 6,0×10⁶ J = 1434 kcal; m = 99,8 kg','ΔT = 14,37 → <b>36,4 °C</b>']},
+{q:'4500 W, 180 L a 10 °C, 35 min, ρ = 996 kg/m³.',a:'T = <b>22,6 °C</b>; ΔU = <b>9,45 MJ = 2258,6 kcal</b>',
+s:['W = 4500 × 2100 = 9,45×10⁶ J = 2258,6 kcal; m = 179,28 kg','ΔT = 12,60 → <b>22,6 °C</b>']}]},
 
-{id:'s6',t:'6. Reator em batelada (transiente)',
-rec:'Reator fechado, gás pressurizado, cinética de 1ª ou 2ª ordem, pergunta tempo ou pressão.',
-road:['Mols iniciais com gás ideal: n = PV/(RT), com T em K e R = 0,08206 L·atm/mol·K. C̃_A0 = n_A0/V.','1ª ordem: ln(C̃_A/C̃_A0) = −kt → t = ln(C̃_A0/C̃_A)/k. Consumo de 99% → C̃_A = 0,01·C̃_A0.','2ª ordem: 1/C̃_A = 1/C̃_A0 + kt. Consumo de 80% → t = 4/(k·C̃_A0).','Pressão final: conte os mols (A que sobrou + produtos + inerte) e use P = nRT/V.','Dados medidos: ln C contra t dá uma reta; a inclinação é −k.'],
+{id:'p2q2',t:'P2 · Q2: aquecer mistura N₂/O₂ com Cp constante',
+rec:'n mols de mistura N₂/O₂ (% molar) aquecidos de T₁ a T₂ a pressão constante. Cp em kJ/kg·°C. Pede a composição mássica, a energia total e a energia para m kg da mistura.',
+road:['Massa de cada gás: mols × M (N₂ = 28; O₂ = 32) → passe para kg.','a) Fração mássica: w = massa do gás / massa total.','b) Q = ΔH = (m_N₂·Cp_N₂ + m_O₂·Cp_O₂)·ΔT. O Cp é por kg, então use massa, não mols.','c) Cp da mistura = w_N₂·1,042 + w_O₂·0,922 → Q = m·Cp_mist·ΔT.','Adiabático aqui não quer dizer Q = 0 para a mistura. A pergunta é a energia necessária, e ela é igual a ΔH.'],
 R:[
-{q:'Um reator de 100 L é pressurizado a 10 atm com 80% de A e 20% de inerte, a 227 °C. A → B + C, de 1ª ordem, com k = 0,2 min⁻¹. Calcule os mols iniciais de A, a concentração inicial e o tempo para consumir 95% de A.',
-s:['T = 500 K → n₀ = 10 × 100/(0,08206 × 500) = 24,37 mol','n_A0 = 0,8 × 24,37 = <b>19,50 mol</b>; C̃_A0 = 19,50/100 = <b>0,195 mol/L</b>','95% consumido: C̃_A = 0,05·C̃_A0 → t = ln(20)/0,2 = <b>14,98 min</b>']},
-{q:'No mesmo reator, a reação agora é de 2ª ordem com k = 0,5 L/mol·min. Calcule o tempo para consumir 75% de A e a pressão nesse instante.',
-s:['1/C̃_A = 1/C̃_A0 + kt com C̃_A = 0,25·C̃_A0 → 3/C̃_A0 = kt','t = 3/(0,5 × 0,195) = <b>30,8 min</b>','Mols: A = 4,87; B = C = 14,62 cada; inerte = 4,87 → n = 39,0 mol','P = 39,0 × 0,08206 × 500/100 = <b>16,0 atm</b>']},
-{q:'As concentrações medidas na saída de um tanque seguem ln C_A = −0,35·t + 2,08 (C em mol/L, t em min). Qual a concentração inicial e o tempo para C_A = 0,01 mol/L?',
-s:['C_A0 = e^2,08 = <b>8,0 mol/L</b>; k = 0,35 min⁻¹','ln(0,01) = −4,605 = −0,35t + 2,08 → t = 6,685/0,35 = <b>19,1 min</b>']}],
+{q:'<b>(Questão original)</b> 100 mol de mistura com 70% N₂ e 30% O₂ (molar), aquecidos de 30 °C a 200 °C. Cp(N₂) = 1,042 e Cp(O₂) = 0,922 kJ/kg·°C. Determine: a) a composição mássica; b) a energia total; c) a energia para aquecer 10 kg da mistura.',
+s:['N₂: 70 × 28 = 1960 g = 1,96 kg; O₂: 30 × 32 = 960 g = 0,96 kg; total 2,92 kg','a) w(N₂) = <b>0,671</b>; w(O₂) = <b>0,329</b>','b) Q = (1,96 × 1,042 + 0,96 × 0,922) × 170 = (2,042 + 0,885) × 170 = <b>497,7 kJ</b>','c) Cp_mist = 0,671 × 1,042 + 0,329 × 0,922 = 1,0025 → Q = 10 × 1,0025 × 170 = <b>1704 kJ</b>']},
+{q:'200 mol com 80% N₂ e 20% O₂, de 25 °C a 150 °C; energia para 5 kg.',
+s:['N₂ 4,48 kg; O₂ 1,28 kg → w(N₂) = <b>0,778</b>; w(O₂) = <b>0,222</b>','Q = (4,48 × 1,042 + 1,28 × 0,922) × 125 = <b>731,0 kJ</b>','Cp_mist = 1,0153 → 5 × 1,0153 × 125 = <b>634,6 kJ</b>']},
+{q:'50 mol com 60% N₂ e 40% O₂, de 20 °C a 180 °C; energia para 8 kg.',
+s:['N₂ 0,84 kg; O₂ 0,64 kg → w(N₂) = <b>0,568</b>; w(O₂) = <b>0,432</b>','Q = (0,84 × 1,042 + 0,64 × 0,922) × 160 = <b>234,5 kJ</b>','Cp_mist = 0,9901 → 8 × 0,9901 × 160 = <b>1267 kJ</b>']}],
 P:[
-{q:'Reator de 50 L a 5 atm e 400 K, com 60% de A. Reação de 1ª ordem com k = 0,05 min⁻¹. Calcule n_A0, C̃_A0 e o tempo para consumir 90% de A.',a:'n_A0 = <b>4,57 mol</b>; C̃_A0 = <b>0,0914 mol/L</b>; t = <b>46,1 min</b>',
-s:['n₀ = 5 × 50/(0,08206 × 400) = 7,62 → n_A0 = <b>4,57</b>; C̃ = <b>0,0914</b>','t = ln(10)/0,05 = <b>46,1 min</b>']},
-{q:'Reator de 200 L a 500 K com 100 mol de A e 20 mol de inerte. A → B + C, de 2ª ordem, com C̃_A0 = 0,5 mol/L e k = 0,4 L/mol·min. Calcule o tempo para consumir 80% de A e as pressões inicial e final.',a:'t = <b>20 min</b>; P inicial = <b>24,6 atm</b>; P final = <b>41,0 atm</b>',
-s:['t = 4/(0,4 × 0,5) = <b>20 min</b>','P₀ = 120 × 0,08206 × 500/200 = <b>24,6 atm</b>','Final: A 20 + B 80 + C 80 + I 20 = 200 mol → P = <b>41,0 atm</b>']},
-{q:'Dados de uma decomposição seguem ln C = −0,42·t + 1,61. Calcule C₀, o tempo para C = 0,005 mol/L e o tempo de meia-vida.',a:'C₀ = <b>5,0 mol/L</b>; t = <b>16,4 min</b>; meia-vida = <b>1,65 min</b>',
-s:['C₀ = e^1,61 = <b>5,0</b>','t = (1,61 − ln 0,005)/0,42 = (1,61 + 5,298)/0,42 = <b>16,4 min</b>','Meia-vida = ln 2/k = 0,693/0,42 = <b>1,65 min</b>']}]},
+{q:'150 mol com 75% N₂ e 25% O₂ (molar), de 20 °C a 120 °C. Calcule a composição mássica, a energia e a energia para 10 kg.',a:'w(N₂) = <b>0,724</b>; Q = <b>438,9 kJ</b>; 10 kg: <b>1008,9 kJ</b>',
+s:['N₂ 3,15 kg; O₂ 1,20 kg → w = 0,724 / 0,276','Q = (3,15 × 1,042 + 1,20 × 0,922) × 100 = <b>438,9</b>','Cp_mist = 1,0089 → 10 × 1,0089 × 100 = <b>1008,9</b>']},
+{q:'100 mol com 79% N₂ e 21% O₂, de 25 °C a 300 °C; energia para 15 kg.',a:'w(N₂) = <b>0,767</b>; Q = <b>804,2 kJ</b>; 15 kg: <b>4183 kJ</b>',
+s:['N₂ 2,212 kg; O₂ 0,672 kg → w = 0,767 / 0,233','Q = (2,212 × 1,042 + 0,672 × 0,922) × 275 = <b>804,2</b>','Cp_mist = 1,0140 → 15 × 1,0140 × 275 = <b>4183</b>']},
+{q:'300 mol com 50% N₂ e 50% O₂, de 0 °C a 100 °C; energia para 4 kg.',a:'w(N₂) = <b>0,467</b>; Q = <b>880,2 kJ</b>; 4 kg: <b>391,2 kJ</b>',
+s:['N₂ 4,2 kg; O₂ 4,8 kg → w = 0,467 / 0,533','Q = (4,2 × 1,042 + 4,8 × 0,922) × 100 = <b>880,2</b>','Cp_mist = 0,9780 → 4 × 0,9780 × 100 = <b>391,2</b>']}]},
 
-{part:'Parte 2: balanços de energia'},
-{id:'s7',t:'7. Energia em sistema fechado',
-rec:'Tanque sem correntes, resistência elétrica, isolado; pergunta temperatura final, tempo ou potência.',
-road:['Sistema fechado: ΔU = Q + W. Isolado → Q = 0. Eletricidade entra como trabalho: W = P·t.','P em W e t em s → energia em J. Potência elétrica: P = V²/R.','Massa: m = ρ·V (L ÷ 1000 = m³).','Iguale unidades com o Cp: 1 J = 0,239 cal, ou 1 kcal = 4,184 kJ.','ΔT = E/(m·Cp). Se houver aquecedor com massa, ele também esquenta: (m·Cp)_total.'],
+{id:'p2q3',t:'P2 · Q3: mistura de duas correntes de vapor',
+rec:'ṁ₁ e Ĥ₁, Ĥ₂ e Ĥ₃ dados, mistura adiabática. Pede ṁ₂ e ṁ₃; depois, com as mesmas vazões e uma perda de energia em kW, o novo Ĥ₃.',
+road:['Massa: ṁ₃ = ṁ₁ + ṁ₂. Energia (adiabático): ṁ₁Ĥ₁ + ṁ₂Ĥ₂ = ṁ₃Ĥ₃.','Substituindo: <b>ṁ₂ = ṁ₁·(Ĥ₃ − Ĥ₁)/(Ĥ₂ − Ĥ₃)</b>.','Perda de energia: Q = −(kW × 3600) em kJ/h, porque as vazões estão em kg/h.','Novo Ĥ₃ = (ṁ₁Ĥ₁ + ṁ₂Ĥ₂ + Q)/ṁ₃, com Q negativo.','Confira: Ĥ₃ fica entre Ĥ₁ e Ĥ₂, e o novo Ĥ₃ fica menor que o antigo.'],
 R:[
-{q:'Tanque isolado com resistência de 4000 W, contendo 120 L de água (ρ = 998 kg/m³, Cp = 1,0 kcal/kg·°C) a 18 °C. A resistência fica ligada 30 min. Calcule a temperatura final e a variação de energia interna.',
-s:['W = 4000 × 1800 s = 7 200 000 J; m = 998 × 0,120 = 119,8 kg','E = 7 200 000 × 0,239 = 1 720 800 cal = 1720,8 kcal','ΔT = 1720,8/(119,8 × 1,0) = 14,37 °C → <b>T = 32,4 °C</b>','<b>ΔU = 7,2 MJ = 1720,8 kcal</b>']},
-{q:'Quanto tempo uma resistência de 3 kW leva para aquecer 80 L de água (ρ = 995 kg/m³, Cp = 4,184 kJ/kg·°C) de 20 °C a 60 °C, num tanque isolado?',
-s:['m = 995 × 0,080 = 79,6 kg','Energia = 79,6 × 4,184 × 40 = 13 322 kJ','t = 13 322 kJ / 3 kJ/s = 4441 s = <b>74,0 min</b>']},
-{q:'Argônio num vaso isolado de 3 L, a 2 Pa e 300 K, é aquecido 10 min por uma resistência de 500 Ω ligada em 20 V. O aquecedor tem 10 g e Cp = 0,40 J/g·K. Calcule a temperatura e a pressão finais. (Cv do Ar = 3/2·R = 12,47 J/mol·K)',
-s:['P = V²/R = 400/500 = 0,8 W → W = 0,8 × 600 = 480 J','Gás: n = PV/RT = 2 × 0,003/(8,314 × 300) = 2,4×10⁻⁶ mol → n·Cv = 3×10⁻⁵ J/K (desprezível)','Aquecedor: 10 × 0,40 = 4,0 J/K → ΔT = 480/4,0 = 120 K → <b>T = 420 K</b>','Volume constante: P₂ = 2 × 420/300 = <b>2,80 Pa</b>']}],
+{q:'<b>(Questão original)</b> ṁ₁ = 1150 kg/h, Ĥ₁ = 2676 kJ/kg; Ĥ₂ = 3176 kJ/kg; Ĥ₃ = 3074 kJ/kg. Determine: a) ṁ₂; b) ṁ₃; c) com perda de 500 kW, o novo Ĥ₃.',
+s:['a) ṁ₂ = 1150 × (3074 − 2676)/(3176 − 3074) = 1150 × 398/102 = <b>4487 kg/h</b>','b) ṁ₃ = 1150 + 4487 = <b>5637 kg/h</b>','c) Q = −500 × 3600 = −1 800 000 kJ/h','Ĥ₃ = (1150 × 2676 + 4487 × 3176 − 1 800 000)/5637 = 15 528 900/5637 = <b>2755 kJ/kg</b>']},
+{q:'ṁ₁ = 1000 kg/h; Ĥ₁ = 2676; Ĥ₂ = 3176; Ĥ₃ = 2875 kJ/kg; perda de 200 kW.',
+s:['ṁ₂ = 1000 × 199/301 = <b>661,1 kg/h</b>; ṁ₃ = <b>1661,1 kg/h</b>','Q = −720 000 kJ/h → Ĥ₃ = (2 676 000 + 2 099 700 − 720 000)/1661,1 = <b>2442 kJ/kg</b>']},
+{q:'ṁ₁ = 2000 kg/h; Ĥ₁ = 2676; Ĥ₂ = 3176; Ĥ₃ = 3000 kJ/kg; perda de 300 kW.',
+s:['ṁ₂ = 2000 × 324/176 = <b>3681,8 kg/h</b>; ṁ₃ = <b>5681,8 kg/h</b>','Q = −1 080 000 kJ/h → Ĥ₃ = 15 965 500/5681,8 = <b>2810 kJ/kg</b>']}],
 P:[
-{q:'Tanque isolado com resistência de 6000 W e 250 L de água (ρ = 995 kg/m³, Cp = 1,0 kcal/kg·°C) a 15 °C, ligada por 45 min. Calcule a temperatura final e ΔU. (1 J = 0,239 cal)',a:'T = <b>30,6 °C</b>; ΔU = <b>16,2 MJ = 3872 kcal</b>',
-s:['W = 6000 × 2700 = 16,2×10⁶ J = 3871,8 kcal; m = 248,75 kg','ΔT = 3871,8/248,75 = 15,57 → <b>T = 30,6 °C</b>']},
-{q:'Qual a potência necessária para aquecer 150 L de água (ρ = 997 kg/m³, Cp = 4,18 kJ/kg·°C) de 20 °C a 45 °C em 30 minutos, num tanque isolado?',a:'<b>8,68 kW</b>',
-s:['m = 149,55 kg; E = 149,55 × 4,18 × 25 = 15 628 kJ','P = 15 628/1800 s = <b>8,68 kW</b>']},
-{q:'Uma resistência de 25 Ω, ligada em 220 V por 20 min, aquece 50 L de água (ρ = 997 kg/m³, Cp = 4184 J/kg·°C) a 22 °C num tanque isolado. Calcule a temperatura final.',a:'P = <b>1936 W</b>; T = <b>33,1 °C</b>',
-s:['P = 220²/25 = <b>1936 W</b>; W = 1936 × 1200 = 2 323 200 J','m = 49,85 kg → ΔT = 2 323 200/(49,85 × 4184) = 11,14 → <b>T = 33,1 °C</b>']}]},
+{q:'ṁ₁ = 800 kg/h; Ĥ₁ = 2676; Ĥ₂ = 3176; Ĥ₃ = 3050 kJ/kg; perda de 200 kW. Calcule ṁ₂, ṁ₃ e o novo Ĥ₃.',a:'ṁ₂ = <b>2374,6 kg/h</b>; ṁ₃ = <b>3174,6 kg/h</b>; novo Ĥ₃ = <b>2823 kJ/kg</b>',
+s:['ṁ₂ = 800 × 374/126 = <b>2374,6</b>; ṁ₃ = <b>3174,6</b>','Ĥ₃ = (2 140 800 + 7 541 700 − 720 000)/3174,6 = <b>2823</b>']},
+{q:'ṁ₁ = 1500 kg/h; Ĥ₁ = 2676; Ĥ₂ = 3176; Ĥ₃ = 2950 kJ/kg; perda de 400 kW.',a:'ṁ₂ = <b>1818,6 kg/h</b>; ṁ₃ = <b>3318,6 kg/h</b>; novo Ĥ₃ = <b>2516 kJ/kg</b>',
+s:['ṁ₂ = 1500 × 274/226 = <b>1818,6</b>; ṁ₃ = <b>3318,6</b>','Q = −1 440 000 → Ĥ₃ = 8 349 800/3318,6 = <b>2516</b>']},
+{q:'ṁ₁ = 1200 kg/h; Ĥ₁ = 2676; Ĥ₂ = 3176; Ĥ₃ = 3100 kJ/kg; perda de 250 kW.',a:'ṁ₂ = <b>6694,7 kg/h</b>; ṁ₃ = <b>7894,7 kg/h</b>; novo Ĥ₃ = <b>2986 kJ/kg</b>',
+s:['ṁ₂ = 1200 × 424/76 = <b>6694,7</b>; ṁ₃ = <b>7894,7</b>','Q = −900 000 → Ĥ₃ = 23 573 700/7894,7 = <b>2986</b>']}]},
 
-{id:'s8',t:'8. Sistema aberto sem reação (entalpias de tabela)',
-rec:'Correntes de vapor ou água com Ĥ dado (ou lido na tabela de vapor), misturador, caldeira, vaporizador.',
-road:['Massa: ṁ_sai = Σ ṁ_entra.','Energia (sem cinética, potencial e eixo): Q = Σ ṁĤ(saída) − Σ ṁĤ(entrada).','Adiabático: Q = 0 → ṁ₁Ĥ₁ + ṁ₂Ĥ₂ = ṁ₃Ĥ₃. Atalho: ṁ₂ = ṁ₁(Ĥ₃ − Ĥ₁)/(Ĥ₂ − Ĥ₃).','Perda para a vizinhança: Q negativo, em kJ/h (kW × 3600) se as vazões estiverem em kg/h.','Vaporização: ΔĤ = Ĥ(vapor final) − Ĥ(líquido inicial); inclui aquecimento + mudança de fase + superaquecimento.'],
+{id:'p2q4',t:'P2 · Q4: reator adiabático de desidrogenação do etanol',
+rec:'C₂H₅OH(v) → CH₃CHO(v) + H₂(g), reator adiabático contínuo, base de 100 mol/h de etanol a T₀, conversão X. Tabelas de ΔH°f e Cp. Pede a vazão de saída, ΔH°r e a temperatura de saída.',
+road:['ξ = X × 100. Saída: etanol 100 − ξ; acetaldeído ξ; H₂ ξ → <b>ṅ = 100 + ξ</b>.','ΔH°r = −166,20 + 0 − (−235,31) = <b>+69,11 kJ/mol</b> (é sempre esse valor).','Referência a 25 °C. A = calor sensível que entra = 100 × 0,09952 × (T₀ − 25).','B = calor consumido pela reação = ξ × 69,11. C = Σṅ·Cp na saída = (100 − ξ) × 0,09952 + ξ × (0,08228 + 0,02915).','Adiabático: <b>T = 25 + (A − B)/C</b>. Como a reação é endotérmica, a saída é mais fria que a entrada.'],
 R:[
-{q:'Duas correntes de vapor se misturam de forma adiabática. ṁ₁ = 1000 kg/h com Ĥ₁ = 2676 kJ/kg; corrente 2 com Ĥ₂ = 3176 kJ/kg; saída com Ĥ₃ = 2875 kJ/kg. Calcule ṁ₂ e ṁ₃.',
-s:['ṁ₃ = ṁ₁ + ṁ₂ e ṁ₁Ĥ₁ + ṁ₂Ĥ₂ = ṁ₃Ĥ₃','ṁ₂ = 1000 × (2875 − 2676)/(3176 − 2875) = 199 000/301 = <b>661,1 kg/h</b>','ṁ₃ = <b>1661,1 kg/h</b>. Conferência: Ĥ₃ fica entre Ĥ₁ e Ĥ₂']},
-{q:'Duas correntes de água alimentam uma caldeira: 100 kg/min com Ĥ = 125,7 kJ/kg e 150 kg/min com Ĥ = 271,9 kJ/kg. Sai vapor com Ĥ = 2793 kJ/kg. Desprezando a energia cinética, calcule o calor fornecido em kW.',
-s:['ṁ₃ = 250 kg/min','Q = 250 × 2793 − (100 × 125,7 + 150 × 271,9) = 698 250 − 53 355 = 644 895 kJ/min','÷ 60 = <b>10 748 kW</b>']},
-{q:'Qual a energia para transformar 3600 kg/h de água a 27 °C (Ĥ = 111,7 kJ/kg) em vapor a 200 °C e 1 atm (Ĥ = 2875 kJ/kg)? Quanto diesel (PCI = 42 300 kJ/kg) seria queimado?',
-s:['ΔĤ = 2875 − 111,7 = 2763,3 kJ/kg','Q = 3600 × 2763,3 = 9 947 880 kJ/h = <b>2763 kW</b>','Diesel = 2763 kJ/s ÷ 42 300 kJ/kg = 0,0653 kg/s = <b>235 kg/h</b>']}],
+{q:'<b>(Questão original)</b> 100 mol/h de etanol a 400 °C, conversão de 50%. Determine: a) a vazão total de saída; b) ΔH°r; c) a temperatura de saída.',
+s:['ξ = 50 → etanol 50; acetaldeído 50; H₂ 50 → a) <b>ṅ = 150 mol/h</b>','b) <b>ΔH°r = +69,11 kJ/mol</b>','A = 100 × 0,09952 × 375 = 3732,0 kJ/h; B = 50 × 69,11 = 3455,5 kJ/h','C = 50 × 0,09952 + 50 × 0,11143 = 10,548 kJ/h·°C','c) T = 25 + (3732,0 − 3455,5)/10,548 = 25 + 26,2 = <b>51,2 °C</b>']},
+{q:'100 mol/h de etanol a 450 °C, conversão de 40%.',
+s:['ξ = 40 → <b>ṅ = 140 mol/h</b>; ΔH°r = <b>+69,11 kJ/mol</b>','A = 100 × 0,09952 × 425 = 4229,6; B = 40 × 69,11 = 2764,4','C = 60 × 0,09952 + 40 × 0,11143 = 10,428','T = 25 + 1465,2/10,428 = <b>165,5 °C</b>']},
+{q:'100 mol/h de etanol a 500 °C, conversão de 30%.',
+s:['ξ = 30 → <b>ṅ = 130 mol/h</b>','A = 100 × 0,09952 × 475 = 4727,2; B = 30 × 69,11 = 2073,3','C = 70 × 0,09952 + 30 × 0,11143 = 10,309','T = 25 + 2653,9/10,309 = <b>282,4 °C</b>']}],
 P:[
-{q:'Mistura adiabática de vapor: ṁ₁ = 800 kg/h com Ĥ₁ = 2676; Ĥ₂ = 3176; Ĥ₃ = 3000 kJ/kg. a) ṁ₂; b) ṁ₃; c) com as mesmas vazões e uma perda de 200 kW, o novo Ĥ₃.',a:'ṁ₂ = <b>1472,7 kg/h</b>; ṁ₃ = <b>2272,7 kg/h</b>; novo Ĥ₃ = <b>2683 kJ/kg</b>',
-s:['ṁ₂ = 800 × 324/176 = <b>1472,7</b>; ṁ₃ = <b>2272,7</b>','Q = −200 × 3600 = −720 000 kJ/h','Ĥ₃ = (800 × 2676 + 1472,7 × 3176 − 720 000)/2272,7 = <b>2683 kJ/kg</b>']},
-{q:'Caldeira com 200 kg/min de água (Ĥ = 125,7) e 100 kg/min (Ĥ = 271,9) produzindo vapor com Ĥ = 2793 kJ/kg. Calcule o calor em kW.',a:'<b>13 093 kW</b>',
-s:['Q = 300 × 2793 − (25 140 + 27 190) = 785 570 kJ/min ÷ 60 = <b>13 093 kW</b>']},
-{q:'1800 kg/h de água a 27 °C (Ĥ = 111,7) viram vapor saturado a 100 °C e 1 atm (Ĥ = 2675 kJ/kg). Calcule a energia em kW e o bagaço de cana necessário (PCI = 7200 kJ/kg).',a:'<b>1282 kW</b>; bagaço = <b>641 kg/h</b>',
-s:['Q = 1800 × 2563,3 = 4 613 940 kJ/h = <b>1282 kW</b>','Bagaço = 1282/7200 = 0,178 kg/s = <b>641 kg/h</b>']}]},
-
-{id:'s9',t:'9. Calor sensível com Cp',
-rec:'Aquecer ou resfriar uma substância ou mistura entre duas temperaturas, sem mudança de fase.',
-road:['Cp constante: Q = m·Cp·ΔT (Cp por kg) ou Q = n·Cp·ΔT (Cp por mol). Use mols ou massa conforme a unidade do Cp.','Mistura de gases ideais: Cp_mist = Σ y_i·Cp_i (molar) ou Σ x_i·Cp_i (mássico).','Cp = a + bT + cT² + dT³: ΔĤ = a(T₂−T₁) + b/2(T₂²−T₁²) + c/3(T₂³−T₁³) + d/4(T₂⁴−T₁⁴). Use T na unidade da tabela.','Por mol → por kg: divida por M.','Resfriamento: ΔT negativo, Q negativo (calor retirado).'],
-R:[
-{q:'200 mol de uma mistura com 80% N₂ e 20% O₂ (molar) são aquecidos de 25 °C a 150 °C a pressão constante. Cp(N₂) = 1,042 e Cp(O₂) = 0,922 kJ/kg·°C. Calcule: a) a composição mássica; b) a energia; c) a energia para 5 kg da mistura.',
-s:['Massas: N₂ = 160 × 28 = 4480 g; O₂ = 40 × 32 = 1280 g; total 5760 g','a) w(N₂) = <b>0,778</b>; w(O₂) = <b>0,222</b>','b) Q = (4,48 × 1,042 + 1,28 × 0,922) × 125 = <b>731,0 kJ</b>','c) Cp_mist = 0,778 × 1,042 + 0,222 × 0,922 = 1,0153 → Q = 5 × 1,0153 × 125 = <b>634,6 kJ</b>']},
-{q:'Calcule a variação de entalpia do vapor d’água de 100 °C a 300 °C com Cp = 33,46 + 0,688×10⁻²T + 0,7604×10⁻⁵T² − 3,593×10⁻⁹T³ (J/mol·°C, T em °C). Dê o resultado em kJ/kg.',
-s:['a(T₂−T₁) = 33,46 × 200 = 6692,0','b/2(300² − 100²) = 0,00344 × 80 000 = 275,2','c/3(300³ − 100³) = 2,535×10⁻⁶ × 26×10⁶ = 65,9','d/4(300⁴ − 100⁴) = −8,98×10⁻¹⁰ × 8,0×10⁹ = −7,2','ΔH̃ = <b>7026 J/mol</b> → ÷ 18 = <b>390,3 kJ/kg</b>']},
-{q:'50 mol/s de gás de combustão (10% CO₂, 20% H₂O, 70% N₂, molar) são resfriados de 500 °C a 150 °C. Cp médios (J/mol·°C): CO₂ 45; H₂O 35; N₂ 30. Calcule o calor retirado.',
-s:['Cp_mist = 0,10 × 45 + 0,20 × 35 + 0,70 × 30 = 32,5 J/mol·°C','Q = 50 × 32,5 × (150 − 500) = −568 750 W = <b>−568,8 kW</b> (calor retirado)']}],
-P:[
-{q:'150 mol com 75% N₂ e 25% CO₂ (molar) são aquecidos de 20 °C a 120 °C. Cp(N₂) = 1,042 e Cp(CO₂) = 0,846 kJ/kg·°C. Calcule a composição mássica, a energia e a energia para 20 kg da mistura.',a:'w(N₂) = <b>0,656</b>; Q = <b>467,8 kJ</b>; 20 kg: <b>1949 kJ</b>',
-s:['N₂ = 3150 g; CO₂ = 1650 g → w(N₂) = <b>0,656</b>','Q = (3,15 × 1,042 + 1,65 × 0,846) × 100 = <b>467,8 kJ</b>','Cp_mist = 467,8/(4,8 × 100) = 0,9746 → 20 × 0,9746 × 100 = <b>1949 kJ</b>']},
-{q:'Calcule ΔH̃ do ar de 25 °C a 400 °C com Cp = 28,94 + 0,4147×10⁻²T + 0,3191×10⁻⁵T² − 1,965×10⁻⁹T³ (J/mol·°C, T em °C).',a:'<b>11 238 J/mol</b> (≈ 388 kJ/kg, com M = 29)',
-s:['a: 28,94 × 375 = 10 852,5','b: 0,0020735 × (160 000 − 625) = 330,5','c: 1,0637×10⁻⁶ × (64×10⁶ − 15 625) = 68,1','d: −4,9125×10⁻¹⁰ × (2,56×10¹⁰ − 3,9×10⁵) = −12,6','Total = <b>11 238 J/mol</b>']},
-{q:'20 mol/s de gás (15% CO₂, 10% H₂O, 75% N₂) são resfriados de 800 °C a 200 °C. Cp (J/mol·°C): CO₂ 50; H₂O 38; N₂ 31,5. Calcule o calor retirado.',a:'Cp_mist = <b>34,9 J/mol·°C</b>; Q = <b>−419,1 kW</b>',
-s:['Cp_mist = 7,5 + 3,8 + 23,625 = <b>34,925</b>','Q = 20 × 34,925 × (−600) = <b>−419,1 kW</b>']}]},
-
-{id:'s10',t:'10. Energia com reação química',
-rec:'Reação com tabela de calores de formação e de Cp; reator adiabático ou calor para manter a temperatura.',
-road:['ΔH°r = Σ ν·ΔH°f (produtos) − Σ ν·ΔH°f (reagentes). Elementos (O₂, N₂, H₂) têm ΔH°f = 0. Negativo = exotérmica.','Balanço de massa primeiro: ξ = X·ṅ_limitante; monte a tabela de saída (inclua inertes e excesso).','Referência a 25 °C: Q = ξ·ΔH°r + Σṅ_sai·Cp·(T_sai − 25) − Σṅ_entra·Cp·(T_entra − 25).','Adiabático (Q = 0): T_sai = 25 + (A − B)/C, com A = Σṅ_entra·Cp·(T_entra − 25), B = ξ·ΔH°r, C = Σṅ_sai·Cp.','Tudo entra e sai a 25 °C: Q = ξ·ΔH°r (só o calor de reação).'],
-R:[
-{q:'Calcule o calor padrão da combustão CH₄ + 2 O₂ → CO₂ + 2 H₂O(g). ΔH°f (kJ/mol): CH₄ −74,85; CO₂ −393,51; H₂O(g) −241,826.',
-s:['Produtos: −393,51 + 2 × (−241,826) = −877,16','Reagentes: −74,85 + 2 × 0 = −74,85','ΔH°r = −877,16 − (−74,85) = <b>−802,3 kJ/mol</b> (exotérmica)']},
-{q:'C₂H₅OH(v) → CH₃CHO(v) + H₂(g) num reator adiabático contínuo. Entram 200 mol/h de etanol a 450 °C; conversão de 40%. ΔH°f: etanol −235,31; acetaldeído −166,20; H₂ 0 kJ/mol. Cp (kJ/mol·°C): etanol 0,09952; acetaldeído 0,08228; H₂ 0,02915. Calcule a vazão de saída, ΔH°r e a temperatura de saída.',
-s:['ξ = 0,40 × 200 = 80 → saída: etanol 120; acetaldeído 80; H₂ 80 → <b>280 mol/h</b>','ΔH°r = −166,20 − (−235,31) = <b>+69,11 kJ/mol</b> (endotérmica)','A = 200 × 0,09952 × 425 = 8459,2 kJ/h; B = 80 × 69,11 = 5528,8 kJ/h','C = 120 × 0,09952 + 80 × (0,08228 + 0,02915) = 20,857 kJ/h·°C','T = 25 + (8459,2 − 5528,8)/20,857 = <b>165,5 °C</b>']},
-{q:'100 mol/h de CO queimam completamente com 50% de ar em excesso: CO + ½ O₂ → CO₂. ΔH°f: CO −110,52; CO₂ −393,51 kJ/mol. a) Calor retirado com tudo a 25 °C. b) Se os reagentes entram a 25 °C e os produtos saem a 300 °C, qual o novo Q? Cp (kJ/mol·°C): CO₂ 0,045; O₂ 0,031; N₂ 0,030.',
-s:['O₂ alimentado = 1,5 × 50 = 75; N₂ = 75 × 79/21 = 282,1. Saída: CO₂ 100; O₂ 25; N₂ 282,1','a) Q = ξ·ΔH°r = 100 × (−393,51 + 110,52) = <b>−28 299 kJ/h</b> (retirado)','b) Σṅ·Cp na saída = 4,5 + 0,775 + 8,464 = 13,74 kJ/h·°C → × 275 = 3778 kJ/h','Q = −28 299 + 3778 = <b>−24 521 kJ/h</b>. Menos calor sai, porque parte aquece os produtos.']}],
-P:[
-{q:'Calcule ΔH°r de C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O(g). ΔH°f: C₃H₈ −103,8; CO₂ −393,51; H₂O(g) −241,826 kJ/mol.',a:'<b>−2044 kJ/mol</b>',
-s:['3(−393,51) + 4(−241,826) − (−103,8) = −1180,53 − 967,30 + 103,8 = <b>−2044 kJ/mol</b>']},
-{q:'Mesmo reator de etanol, com 150 mol/h a 500 °C e conversão de 45%. Calcule a vazão de saída e a temperatura de saída.',a:'ṅ = <b>217,5 mol/h</b>; T = <b>179,2 °C</b>',
-s:['ξ = 67,5 → etanol 82,5; acetaldeído 67,5; H₂ 67,5 → <b>217,5</b>','A = 150 × 0,09952 × 475 = 7090,8; B = 67,5 × 69,11 = 4664,9','C = 82,5 × 0,09952 + 67,5 × 0,11143 = 15,732','T = 25 + 2425,9/15,732 = <b>179,2 °C</b>']},
-{q:'10 mol/h de CH₄ queimam completamente com 20% de ar em excesso (ΔH°r = −802,3 kJ/mol). a) Q com tudo a 25 °C. b) Q com os produtos saindo a 200 °C. Cp (kJ/mol·°C): CO₂ 0,045; H₂O 0,035; O₂ 0,031; N₂ 0,030.',a:'a) <b>−8023 kJ/h</b>; b) <b>−7326 kJ/h</b>',
-s:['O₂ = 1,2 × 20 = 24; N₂ = 90,29. Saída: CO₂ 10; H₂O 20; O₂ 4; N₂ 90,29','a) Q = 10 × (−802,3) = <b>−8023 kJ/h</b>','b) Σṅ·Cp = 0,45 + 0,70 + 0,124 + 2,709 = 3,983 → × 175 = 697','Q = −8023 + 697 = <b>−7326 kJ/h</b>']}]}
+{q:'100 mol/h de etanol a 500 °C, conversão de 45%. Calcule a vazão de saída, ΔH°r e a temperatura de saída.',a:'ṅ = <b>145 mol/h</b>; ΔH°r = <b>+69,11 kJ/mol</b>; T = <b>179,2 °C</b>',
+s:['A = 4727,2; B = 45 × 69,11 = 3109,95','C = 55 × 0,09952 + 45 × 0,11143 = 10,488','T = 25 + 1617,25/10,488 = <b>179,2 °C</b>']},
+{q:'100 mol/h de etanol a 350 °C, conversão de 40%.',a:'ṅ = <b>140 mol/h</b>; T = <b>70,1 °C</b>',
+s:['A = 100 × 0,09952 × 325 = 3234,4; B = 2764,4; C = 10,428','T = 25 + 470,0/10,428 = <b>70,1 °C</b>']},
+{q:'100 mol/h de etanol a 450 °C, conversão de 55%.',a:'ṅ = <b>155 mol/h</b>; T = <b>65,4 °C</b>',
+s:['A = 4229,6; B = 55 × 69,11 = 3801,05','C = 45 × 0,09952 + 55 × 0,11143 = 10,607','T = 25 + 428,55/10,607 = <b>65,4 °C</b>']}]}
 ];
 const ol=a=>`<ol class="sol">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
-document.getElementById('nav').innerHTML=S.filter(s=>s.id).map(s=>`<a href="#${s.id}">${s.t}</a>`).join('')+'<a href="#resumo">Resumo de fórmulas</a>';
-document.getElementById('main').innerHTML=S.map(s=>s.part?`<p class="part">${s.part}</p>`:`<section id="${s.id}"><h2>${s.t}</h2><p class="rec"><b>Como reconhecer:</b> ${s.rec}</p><ol class="road">${s.road.map(x=>`<li>${x}</li>`).join('')}</ol>
+document.getElementById('nav').innerHTML=S.filter(s=>s.id).map(s=>`<a href="#${s.id}">${s.t.split(':')[0]}</a>`).join('')+'<a href="#resumo">Resumo</a>';
+document.getElementById('main').innerHTML=S.map(s=>s.part?`<p class="part">${s.part}</p>`:`<section id="${s.id}"><h2>${s.t}</h2><p class="rec"><b>O que a questão dá e pede:</b> ${s.rec}</p><ol class="road">${s.road.map(x=>`<li>${x}</li>`).join('')}</ol>
 <h3>Resolvidas</h3>${s.R.map((r,i)=>`<div class="q"><p><span class="tag tr">R${i+1}</span>${r.q}</p>${ol(r.s)}</div>`).join('')}
 <h3>Para você resolver</h3>${s.P.map((r,i)=>`<div class="q"><p><span class="tag tp">P${i+1}</span>${r.q}</p><details><summary>Ver gabarito</summary><div class="ans">${r.a}</div></details><details><summary>Ver resolução</summary>${ol(r.s)}</details></div>`).join('')}</section>`).join('')+`
-<section id="resumo"><h2>Resumo de fórmulas</h2><table class="stack"><thead><tr><th>Situação</th><th>Equação principal</th><th>Pegadinha</th></tr></thead><tbody>
-<tr><td>1. Unidades</td><td>ṁ = ρV̇; C = C̃·M; C = (ppm/10⁶)PM/RT</td><td>Base de 100 g ou 100 mol para trocar a composição</td></tr>
-<tr><td>2. Sem reação</td><td>Entra = sai (global e por componente)</td><td>Comece pelo componente que não muda de corrente</td></tr>
-<tr><td>3. Múltiplas unidades</td><td>Global primeiro, depois cada unidade</td><td>Bypass: faça o evaporador sozinho</td></tr>
-<tr><td>4. Com reação</td><td>ṅ_sai = ṅ_entra + ν·ξ; ξ = X·ṅ</td><td>Mols totais não se conservam; N₂ = O₂ × 79/21</td></tr>
-<tr><td>5. Reciclo e purga</td><td>Inerte que entra = inerte na purga</td><td>Reciclo e purga têm a mesma composição</td></tr>
-<tr><td>6. Batelada</td><td>1ª: ln(C₀/C) = kt; 2ª: 1/C = 1/C₀ + kt</td><td>T em K no gás ideal; conte os mols para a pressão</td></tr>
-<tr><td>7. Fechado</td><td>ΔU = Q + W = m·Cp·ΔT; W = P·t</td><td>min → s; J ↔ cal (0,239)</td></tr>
-<tr><td>8. Aberto</td><td>Q = Σ ṁĤ(sai) − Σ ṁĤ(entra)</td><td>Perda: Q negativo; kW × 3600 = kJ/h</td></tr>
-<tr><td>9. Cp</td><td>Q = mCpΔT ou ∫Cp dT; Cp_mist = Σ y·Cp</td><td>Cp por kg pede massa; por mol pede mols</td></tr>
-<tr><td>10. Com reação</td><td>Q = ξΔH°r + ΣṅCp(T−25)_sai − ΣṅCp(T−25)_entra</td><td>Sinal do ΔH°r: produtos − reagentes</td></tr>
+<section id="resumo"><h2>Resumo: a conta-chave de cada questão</h2><table class="stack"><thead><tr><th>Questão</th><th>Conta-chave</th><th>Onde costuma errar</th></tr></thead><tbody>
+<tr><td>P1 · Q1</td><td>M̄ = Σ y·M; ρ = PM̄/RT; x = y·M/M̄</td><td>T em K; multiplicar pela pressão quando P ≠ 1 atm</td></tr>
+<tr><td>P1 · Q2</td><td>Ar = 3,5ṅ/0,21; saída = 2ṅ CO₂ + 3ṅ H₂O + N₂</td><td>Esquecer o N₂ na saída; composição é sempre 0,110 / 0,165 / 0,725</td></tr>
+<tr><td>P1 · Q3</td><td>Base de 100 mol de produto; alimentado = sobra + ξ</td><td>O limitante pode ser o HBr; HBr = 81 g/mol</td></tr>
+<tr><td>P1 · Q4</td><td>Razões ÷ coeficiente; ṅ_sai = 1000 + 0,5ξ</td><td>Dividir o O₂ por 1,5; tirar o O₂ do ar (× 0,21)</td></tr>
+<tr><td>P2 · Q1</td><td>ΔU = P·t → kcal; ΔT = ΔU/(m·Cp)</td><td>Minutos → segundos; litros → m³</td></tr>
+<tr><td>P2 · Q2</td><td>Q = (m_N₂Cp + m_O₂Cp)ΔT, com massa em kg</td><td>Usar mols com Cp por kg</td></tr>
+<tr><td>P2 · Q3</td><td>ṁ₂ = ṁ₁(Ĥ₃ − Ĥ₁)/(Ĥ₂ − Ĥ₃); perda = −kW × 3600</td><td>Esquecer o × 3600 e o sinal negativo</td></tr>
+<tr><td>P2 · Q4</td><td>T = 25 + (A − B)/C, ΔH°r = +69,11</td><td>Usar T₀ − 25 em A; usar o Cp da saída em C</td></tr>
 </tbody></table></section>`;
 }
 </script>
